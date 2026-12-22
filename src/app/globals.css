@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* Light is the default. Change data-theme on <html> to switch palettes. */
+:root {
+  color-scheme: light;
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --subtle: #f1f5f9;
+  --ink: #17191d;
+  --secondary: #475569;
+  --muted: #59697f;
+  --accent: #17365d;
+  --accent-hover: #102a49;
+  --on-accent: #ffffff;
+  --line: #dce2e9;
+  --contact: #e5f0fc;
+  --success: #15803d;
+  --error: #b91c1c;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #10151d;
+  --surface: #171e29;
+  --subtle: #202a38;
+  --ink: #f4f7fc;
+  --secondary: #c2cbd9;
+  --muted: #a2aec0;
+  --accent: #93bdf7;
+  --accent-hover: #b1d2ff;
+  --on-accent: #10151d;
+  --line: #334155;
+  --contact: #1a2c43;
+  --success: #86efac;
+  --error: #fca5a5;
+}
+
+/* Keep any future dark: utilities in sync with the active palette. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-ink: var(--ink);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-line: var(--line);
+  --color-contact: var(--contact);
+  --color-success: var(--success);
+  --color-error: var(--error);
+}
+
+@theme {
+  --spacing: 0.25rem;
+  --container-page: 70rem;
+  --container-reading: 47.5rem;
+  --container-gallery: 75rem;
+
+  --text-hero: clamp(2.125rem, 1.5rem + 2.5vw, 3.5rem);
+  --text-hero--line-height: 1.1;
+  --text-hero--letter-spacing: -0.04em;
+  --text-hero--font-weight: 700;
+  --text-role: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+  --text-role--line-height: 1.2;
+  --text-title: clamp(2.125rem, 1.75rem + 1.5vw, 3rem);
+  --text-title--line-height: 1.15;
+  --text-title--font-weight: 700;
+  --text-section: clamp(1.625rem, 1.4375rem + 0.75vw, 2rem);
+  --text-section--line-height: 1.25;
+  --text-section--font-weight: 600;
+  --text-project: clamp(1.4375rem, 1.25rem + 0.75vw, 1.75rem);
+  --text-project--line-height: 1.3;
+  --text-project--font-weight: 600;
+  --text-card: clamp(1.125rem, 1.0625rem + 0.25vw, 1.25rem);
+  --text-card--line-height: 1.4;
+  --text-card--font-weight: 600;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6667;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625;
+  --text-control: 0.9375rem;
+  --text-control--line-height: 1.5;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.5;
+  --text-badge: clamp(0.75rem, 0.725rem + 0.1vw, 0.8125rem);
+  --text-badge--line-height: 1.5;
+  --text-code: 0.875rem;
+  --text-code--line-height: 1.7143;
+}
+
+@layer base {
+  body {
+    @apply min-h-dvh bg-canvas font-sans text-body text-ink;
+  }
+
+  code, pre, kbd, samp {
+    @apply font-mono text-code;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+/* The inner column can reach 1120px even with gutters on both sides. */
+@layer components {
+  .page-container {
+    @apply mx-auto max-w-page;
+    width: calc(100% - 2 * clamp(1rem, 5vw, 3rem));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
