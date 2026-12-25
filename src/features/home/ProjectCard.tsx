@@ -15,7 +15,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         alt={project.alt}
         loading="lazy"
         sizes="(min-width: 1216px) 635px, (min-width: 768px) 51vw, 90vw"
-        className="h-auto w-full rounded-lg border border-line bg-surface"
+        className="aspect-[2/1] w-full rounded-lg border border-line bg-surface object-cover object-top"
       />
 
       <div className="min-w-0 lg:pt-1">
@@ -24,7 +24,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             {project.name}
           </h3>
           <Badge variant={project.status}>
-            {project.status === "live" ? "Live" : "Planned"}
+            {project.status === "live" ? "Live" : project.status === "built" ? "Built locally" : "Planned"}
           </Badge>
         </div>
 

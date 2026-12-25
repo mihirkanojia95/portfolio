@@ -23,7 +23,7 @@ export default async function ProjectPage({params}:Props){
   ] as const;
   return <main className="page-container py-9 md:py-12">
     <Link href={"/#"+p.slug} className="font-medium text-accent hover:underline">← All projects</Link>
-    <div className="mt-6 flex flex-wrap items-center gap-4"><h1 className="text-title tracking-tight">{p.name}</h1><Badge variant={p.status}>{p.status==="live"?"Live":"Concept"}</Badge></div>
+    <div className="mt-6 flex flex-wrap items-center gap-4"><h1 className="text-title tracking-tight">{p.name}</h1><Badge variant={p.status}>{p.status==="live"?"Live":p.status==="built"?"Built locally":"Concept"}</Badge></div>
     <p className="mt-3 max-w-reading text-lead text-secondary">{p.description}</p>
     <div className="my-5 flex flex-wrap items-center gap-2">{p.technologies.map(t=><Badge key={t}>{t}</Badge>)}
     {p.liveUrl&&<Button href={p.liveUrl} variant="text">Live demo ↗</Button>}
@@ -31,6 +31,18 @@ export default async function ProjectPage({params}:Props){
     <figure className="mb-9 overflow-hidden rounded-xl border border-line">
       <Image src={p.image} alt={p.alt} sizes="(min-width: 1216px) 1120px, 100vw" className="block h-auto w-full"/>
     </figure>
+    {p.screenshots?.length ? <section aria-labelledby="project-screenshots" className="mb-10 border-t border-line pt-7">
+      <div className="mb-4">
+        <h2 id="project-screenshots" className="text-card">Project screenshots</h2>
+        <p className="mt-1 text-secondary">{p.slug === "trailquest" ? "Actual TrailQuest interface captured in sample-data mode; displayed fares and hotel names are illustrative." : `Actual ${p.name} interface captured from the live demo.`}</p>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2">
+        {p.screenshots.map((shot)=><figure key={shot.alt} className="overflow-hidden rounded-xl border border-line bg-surface">
+          <Image src={shot.image} alt={shot.alt} sizes="(min-width: 1216px) 550px, (min-width: 640px) 44vw, 90vw" className="block h-auto w-full" />
+          <figcaption className="border-t border-line px-4 py-3 text-caption text-secondary">{shot.caption}</figcaption>
+        </figure>)}
+      </div>
+    </section> : null}
     {rows.map(([title,body])=><section key={title} className="grid gap-3 border-t border-line py-7 md:grid-cols-[1fr_2fr] md:gap-8">
       <h2 className="text-card">{title}</h2><div className="text-secondary">{body}</div>
     </section>)}

@@ -30,8 +30,15 @@ export const experiences: ExperienceEntry[] = [
         text: "Guided students through debugging techniques, helping them identify logical errors and understand why their solutions failed.",
       },
     ],
-    skillsLabel: "Core skills",
-    skills: ["C++", "Data Structures", "Algorithms", "Debugging", "Problem Solving", "Mentoring"],
+    skillsLabel: "Technology stack",
+    skills: [
+      "C++",
+      "Data Structures",
+      "Algorithms",
+      "Debugging",
+      "Problem Solving",
+      "Mentoring",
+    ],
   },
   {
     id: "bitcs-2025",

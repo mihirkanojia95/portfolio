@@ -16,11 +16,23 @@ export const studies: Record<string,{problem:string;features:string[];architectu
     details:"The cart keeps each size and topping combination on its own line. In the example, a customized Margherita at ₹417 and a pepperoni pizza at ₹499 give a total of ₹916. Increasing only the Margherita quantity brings the total to ₹1,333."
   },
   trailquest: {
-    problem:"A cheap flight can arrive too late for the first activity. A hotel that looks affordable per night can push the whole trip over budget. Travellers need to see how these decisions fit together.",
-    features:["Enter origin, destination, dates, group size and budget","Compare flight prices and journey times","Choose hotels by location and nightly cost","Generate an AI-assisted day-by-day itinerary","Swap activities and review daily travel time","Compare estimated spending against the trip budget","Browse guided tours and review booking details","Save trip drafts for later"],
-    architecture:"An Express API would gather flight, hotel and tour options. A language model would arrange those choices into daily plans. MongoDB would store each traveller’s saved itineraries.",
-    decisions:"Node.js would coordinate the travel APIs. The language model would suggest activities from the supplied options, while application code would calculate totals from provider prices.",
-    challenge:"A generated itinerary can reference an unavailable room or schedule an activity before the flight lands. Even valid quotes can expire before booking.",
-    details:"Each suggestion would reference a known option ID. The server would check the dates and travel windows, flag missing prices and refresh quotes before confirmation. The summary would separate flights, nights, activities and local transport."
+    problem: "Travel planning often means switching between flight search, hotel listings, maps and budget spreadsheets. A low-cost flight can leave little sightseeing time, and a cheap nightly hotel rate can still exceed the total budget. TrailQuest brings those decisions together before booking.",
+    features: [
+      "Worldwide airport autocomplete by city, country, airport name or IATA code",
+      "Live outbound and return flight search and hotel rates through SerpApi",
+      "Compare, sort and filter flight pairs by price, duration, airline and stops",
+      "Compare stays by price, rating and amenities; open property details",
+      "Select a flight or hotel without re-running the provider search",
+      "Gemini-assisted recommendations with a rules-based fallback",
+      "Personalized daily schedule, approximate route overview and directions links",
+      "Estimated total budget with flight, hotel, food, transport and activity breakdown",
+      "Curated destination and local-food guides for supported cities",
+      "Account sign-in, MongoDB-backed saved trips and itinerary print / PDF export",
+      "Responsive layout, loading states and clearly labelled sample-data mode"
+    ],
+    architecture: "React and Vite provide the search form, comparison cards, itinerary and saved-trip views. The Node.js / Express REST API validates trip inputs, retrieves outbound flights, return flights and optional hotels in parallel from SerpApi, and normalizes provider results. Gemini can select from the returned options; the server validates its selections, builds the schedule and computes the budget. MongoDB Atlas persists accounts, sessions, saved trip preferences, expiring search snapshots and quota counters.",
+    decisions: "React manages interactive filters and selections; the Express backend keeps provider API keys private and separates search, recommendation, scheduling and persistence. SerpApi supplies travel search snapshots, not confirmed bookings. Gemini is optional and cannot invent the prices used in the budget. The rules-based fallback keeps the planner usable when AI is unavailable or its quota is exhausted.",
+    challenge: "Live provider data and AI responses can be slow or incomplete. Flight and hotel selections need to remain consistent with the itinerary, and changing a selection should not consume another API request. The application must also distinguish real search results from illustrative sample data.",
+    details: "The server validates option IDs against an expiring search snapshot, recomputes the itinerary and budget after selection changes, and retains airport-local flight times. It estimates round-trip cost from two independently searched one-way quotes and provides transparent meal, activity and transport allowances. Known landmarks use approximate coordinates and OpenStreetMap; unmapped AI suggestions use directions links rather than invented coordinates. Authentication uses salted password hashes and HTTP-only session cookies; saved trips are scoped to the signed-in account. Live SerpApi results and MongoDB persistence were verified locally. Gemini integration includes quota handling and a tested fallback; a successful live AI response is still to be verified after the free quota resets. TrailQuest is a planning tool, not a booking or payment platform. Public deployment is pending."
   }
 };
