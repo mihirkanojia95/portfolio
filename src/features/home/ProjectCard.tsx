@@ -20,11 +20,18 @@ export default function ProjectCard({ project }: { project: Project }) {
 
       <div className="min-w-0 lg:pt-1">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <h3 id={`${project.slug}-title`} className="text-project font-bold tracking-tight">
+          <h3
+            id={`${project.slug}-title`}
+            className="text-project font-bold tracking-tight"
+          >
             {project.name}
           </h3>
           <Badge variant={project.status}>
-            {project.status === "live" ? "Live" : project.status === "built" ? "Built locally" : "Planned"}
+            {project.status === "live"
+              ? "Live"
+              : project.status === "built"
+                ? "Built locally"
+                : "Planned"}
           </Badge>
         </div>
 
@@ -33,24 +40,27 @@ export default function ProjectCard({ project }: { project: Project }) {
 
         <ul aria-label="Technologies" className="mt-3 flex flex-wrap gap-2">
           {project.technologies.map((tech) => (
-            <li key={tech}><Badge>{tech}</Badge></li>
+            <li key={tech}>
+              <Badge>{tech}</Badge>
+            </li>
           ))}
         </ul>
 
-
-          <div className="mt-2 flex flex-wrap gap-x-6">
-            <Button href={`/projects/${project.slug}`} variant="text">Case study →</Button>
-            {project.liveUrl && (
-              <Button href={project.liveUrl} variant="text">
-                Live demo <span aria-hidden="true">↗</span>
-              </Button>
-            )}
-            {project.githubUrl && (
-              <Button href={project.githubUrl} variant="text">
-                GitHub <span aria-hidden="true">↗</span>
-              </Button>
-            )}
-          </div>
+        <div className="mt-2 flex flex-wrap gap-x-6">
+          <Button href={`/projects/${project.slug}`} variant="text">
+            Case study →
+          </Button>
+          {project.liveUrl && (
+            <Button href={project.liveUrl} newTab variant="text">
+              Live demo <span aria-hidden="true">↗</span>
+            </Button>
+          )}
+          {project.githubUrl && (
+            <Button href={project.githubUrl} newTab variant="text">
+              GitHub <span aria-hidden="true">↗</span>
+            </Button>
+          )}
+        </div>
       </div>
     </article>
   );
