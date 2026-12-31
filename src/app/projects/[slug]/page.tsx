@@ -97,7 +97,9 @@ export default async function ProjectPage({ params }: Props) {
             <p className="mt-1 text-secondary">
               {p.slug === "trailquest"
                 ? "Actual TrailQuest interface captured in sample-data mode; displayed fares and hotel names are illustrative."
-                : `Actual ${p.name} interface captured from the live demo.`}
+                : p.slug === "my-pizza"
+                  ? "Actual MyPizza interface captured from the live demo and local AI integration test."
+                  : `Actual ${p.name} interface captured from the live demo.`}
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">

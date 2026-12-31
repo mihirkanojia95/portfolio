@@ -33,23 +33,25 @@ export const studies: Record<
   },
   "my-pizza": {
     problem:
-      "Two people may order the same pizza with different toppings. A cart that groups everything by pizza ID can silently change both orders when one person edits theirs.",
+      "Choosing from a large menu can be difficult when diners have different tastes, dietary preferences and budgets. MyPizza brings menu discovery, AI-assisted recommendations, customization and demo ordering together.",
     features: [
-      "Search pizzas by name or topping",
-      "Filter vegetarian and non-vegetarian options",
-      "Save favourites for a shorter menu",
-      "Choose size and extra toppings",
-      "Adjust quantities for each combination",
-      "Review the total before checkout",
+      "Browse 40 pizzas from PostgreSQL by category, ingredients and dietary preference",
+      "Save favourites and search by pizza name or topping",
+      "Ask Gemini for recommendations with taste, budget and spice preferences",
+      "Stream validated recommendations and render actionable pizza cards progressively",
+      "Customize sizes and protein-specific toppings with live price calculation",
+      "Manage distinct cart combinations and quantities with Redux Toolkit",
+      "Place demo orders, retrieve persistent order history and reorder",
+      "Keep menu-based recommendations available when Gemini is unavailable",
     ],
     architecture:
-      "The menu and cart are separate React Router views. Redux Toolkit shares the cart between them, so the header and checkout view can read the same quantities.",
+      "React and Vite render the menu, assistant, cart and checkout, with React Router for views and Redux Toolkit for cart state. The Node.js / Express REST API deployed on Vercel reads menu and order data from PostgreSQL on Supabase. The recommendation endpoint sends eligible menu items to Gemini, reads its streamed response, validates returned pizza IDs and streams structured NDJSON events to the browser. PostgreSQL stores the menu, orders, order lines and daily AI usage counters.",
     decisions:
-      "React handles the menu cards and customization controls. Redux Toolkit keeps order changes together, while React Router gives the cart its own URL.",
+      "React renders interactive cards as recommendation events arrive instead of waiting for the entire response. Redux Toolkit preserves distinct pizza configurations between views. Express keeps credentials server-side and recalculates authoritative prices. PostgreSQL provides durable orders and transactional writes, while Gemini provides optional natural-language recommendations with a bounded daily quota and menu-based fallback.",
     challenge:
-      "A regular Margherita with paneer and a plain Margherita need separate quantities, even though they share a menu item.",
+      "AI output arrives in chunks and can reference unavailable items or invent prices. The cart must also distinguish two orders of the same pizza with different sizes or toppings, without allowing incompatible meat toppings.",
     details:
-      "The cart keeps each size and topping combination on its own line. In the example, a customized Margherita at ₹417 and a pepperoni pizza at ₹499 give a total of ₹916. Increasing only the Margherita quantity brings the total to ₹1,333.",
+      "The backend checks eligible menu IDs against dietary, budget and spice filters, and resolves recommendation cards from the actual database menu. Validated items are streamed incrementally, with a deadline and fallback when Gemini cannot complete. A cart line combines the pizza ID, size and sorted topping IDs; the server independently validates ingredients and pricing and saves orders and their line snapshots in one transaction. Eleven automated tests cover the SQL schema, pricing, topping compatibility, stream parsing, early card delivery and API routing. MyPizza is a demo ordering application, not a real payment or delivery service.",
   },
   trailquest: {
     problem:

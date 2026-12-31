@@ -11,7 +11,7 @@ import staynestCatalog from "@/assets/projects/staynest-catalog.webp";
 import staynestDetail from "@/assets/projects/staynest-detail.webp";
 import staynestAbout from "@/assets/projects/staynest-about.webp";
 import myPizzaMenu from "@/assets/projects/my-pizza-menu.webp";
-import myPizzaFilter from "@/assets/projects/my-pizza-filter.webp";
+import myPizzaAssistant from "@/assets/projects/my-pizza-assistant.webp";
 import myPizzaCustomize from "@/assets/projects/my-pizza-customize.webp";
 import myPizzaCart from "@/assets/projects/my-pizza-cart.webp";
 
@@ -114,37 +114,37 @@ export const projects: Project[] = [
   {
     slug: "my-pizza",
     name: "MyPizza",
-    category: "Food ordering application",
+    category: "Full-stack AI-assisted food ordering",
     description:
-      "Search pizzas and toppings, save favourites and customize your order before checkout.",
+      "Browse 40 pizzas, get streaming Gemini recommendations based on taste and budget, customize toppings and manage persistent demo orders.",
     status: "live",
     image: myPizza,
-    alt: "The MyPizza menu with vegetarian filters, pizza search and favourite buttons.",
-    technologies: ["React", "Redux Toolkit", "React Router"],
+    alt: "MyPizza menu with 40 pizzas, category filters and an AI recommendation assistant.",
+    technologies: ["React", "Redux Toolkit", "React Router", "Node.js", "Express", "PostgreSQL", "Supabase", "Gemini API"],
     liveUrl: "https://my-pizza-iota.vercel.app/",
     githubUrl: "https://github.com/mihirkanojia95/myPizza",
     screenshots: [
       {
         image: myPizzaMenu,
         alt: "MyPizza menu showing the Delhi-themed banner and pizza cards.",
-        caption: "Browse pizzas with pictures, ingredients and prices.",
+        caption: "Browse a 40-item PostgreSQL-backed pizza menu with dietary and category filters.",
       },
       {
-        image: myPizzaFilter,
-        alt: "Vegetarian filter selected in the MyPizza menu.",
-        caption: "Filter the menu by dietary preference or search for a pizza.",
+        image: myPizzaAssistant,
+        alt: "MyPizza AI assistant displaying recommendations with menu cards, prices and customization controls.",
+        caption: "Ask for recommendations by taste, dietary preference and budget; cards appear as results stream in.",
       },
       {
         image: myPizzaCustomize,
         alt: "Pizza customization dialog with sizes, toppings, quantity and total.",
         caption:
-          "Customize pizza size, toppings and quantity before adding to the cart.",
+          "Customize size and quantity, with extra toppings matched to vegetarian or protein-specific pizzas.",
       },
       {
         image: myPizzaCart,
         alt: "MyPizza cart showing a selected pizza, quantity control and checkout total.",
         caption:
-          "Review cart items, adjust quantities and see the checkout total.",
+          "Review distinct pizza combinations, quantities and totals before demo checkout.",
       },
     ],
   },
